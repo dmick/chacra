@@ -103,7 +103,8 @@ def create_deb_repo(repo_id):
             None,
             distro_version,
             ref=repo.ref,
-            sha1=repo.sha1
+            sha1=repo.sha1,
+            flavor=repo.flavor,
         )
 
     # try to create the absolute path to the repository if it doesn't exist
@@ -113,6 +114,12 @@ def create_deb_repo(repo_id):
     timer.intermediate('collection')
 
     for binary in set(all_binaries):
+
+        # sanity check
+        for field in ['ref', 'sha1', 'distro', 'distro_version', 'flavor']:
+            if binary.get(field) != repo.get(field):
+                logger.warning('binary %s does not match repo %s', binary, repo)
+
         # XXX This is really not a good alternative but we are not going to be
         # using .changes for now although we can store it.
         if binary.extension == 'changes':
