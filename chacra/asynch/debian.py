@@ -90,9 +90,10 @@ def create_deb_repo(repo_id):
             continue
 
         logger.info(
-            'fetching distro_version %s for project: %s',
+            'fetching distro_version %s for project: %s into repo %s',
             distro_version,
-            repo.project.name
+            repo.project.name,
+            repo,
         )
         # When combining distro_versions we cannot filter by distribution as
         # well, otherwise it will be an impossible query. E.g. "get wheezy,
